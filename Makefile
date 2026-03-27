@@ -8,7 +8,7 @@ COMPILER_FLAGS = -Wall -Wextra -std=c++17 -Iinclude
 TARGET = main
 
 # Source files
-SRC = src/main.cpp src/Mesh2D.cpp
+SRC = src/main.cpp src/Mesh2D.cpp src/ScalarField2D.cpp
 
 # Build rule
 $(TARGET): $(SRC)

@@ -13,7 +13,8 @@ class Mesh2D{
     std::vector<double> x;
     std::vector<double> y;
 
-    Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_);
-
-    int get_index(int i, int j);
-}
+    public:
+        Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_);
+        int get_index(int i, int j);
+        void print_info();
+};

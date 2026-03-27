@@ -1,4 +1,5 @@
 #include "../headers/Mesh2D.hpp"
+#include <iostream>
 
 Mesh2D::Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_){
     Lx = Lx_;
@@ -20,4 +21,15 @@ Mesh2D::Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_){
 
 int Mesh2D::get_index(int i, int j){
     return i*Nx + j;
+}
+
+void Mesh2D::print_info(){
+    std::cout << "##########################################"<< std::endl;
+    std::cout << "#########  Mesh Informations    ##########"<< std::endl;
+    std::cout << "##########################################"<< std::endl;
+    std::cout << std::endl;
+    std::cout << "Domain size = " << Lx << "x" << Ly << std::endl;
+    std::cout << "Mesh size = " << dx << "x" << dy << std::endl;
+    std::cout << "Number of nodes = " << Nx*Ny << std::endl;
+    std::cout << "Number of elements = " << (Nx-1)*(Ny-1) << std::endl;
 }

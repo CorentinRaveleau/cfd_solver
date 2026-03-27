@@ -9,5 +9,6 @@ int main(){
     int const Ny = 10;
 
     Mesh2D mesh(Lx, Ly, Nx, Ny);
+    mesh.print_info();
 
 }

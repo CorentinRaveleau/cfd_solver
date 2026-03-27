@@ -14,3 +14,7 @@ ScalarDoubleField2D::ScalarDoubleField2D(std::string name_, const Mesh2D & mesh_
         data[i] = initial_value_;
     }
 }
+
+double ScalarDoubleField2D::get_value(int i, int j) const{ 
+    return data[mesh.get_index(i,j)];
+}

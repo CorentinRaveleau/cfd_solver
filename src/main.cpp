@@ -1,5 +1,7 @@
 #include "../headers/Mesh2D.hpp"
-
+#include "../headers/ScalarField2D.hpp"
+#include <string>
+#include <iostream>
 
 int main(){
 
@@ -11,4 +13,7 @@ int main(){
     Mesh2D mesh(Lx, Ly, Nx, Ny);
     mesh.print_info();
 
+    ScalarDoubleField2D u("velocity", mesh, 1.0);
+
+    std::cout << u.get_value(2,3);
 }

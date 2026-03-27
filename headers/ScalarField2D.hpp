@@ -6,7 +6,6 @@ class ScalarDoubleField2D{
 
     std::string name;
     std::vector<double> data;
-    double inital_value;
 
     Mesh2D const & mesh;
 

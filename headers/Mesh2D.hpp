@@ -16,5 +16,8 @@ class Mesh2D{
     public:
         Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_);
         int get_index(int i, int j);
+        int get_Nx();
+        int get_Ny();
+        int get_Nnodes();
         void print_info();
 };

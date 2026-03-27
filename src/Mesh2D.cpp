@@ -23,6 +23,18 @@ int Mesh2D::get_index(int i, int j){
     return i*Nx + j;
 }
 
+int Mesh2D::get_Nx(){
+    return Nx;
+}
+
+int Mesh2D::get_Ny(){
+    return Ny;
+}
+
+int Mesh2D::get_Nnodes(){
+    return Nx*Ny;
+}
+
 void Mesh2D::print_info(){
     std::cout << "##########################################"<< std::endl;
     std::cout << "#########  Mesh Informations    ##########"<< std::endl;

@@ -1,4 +1,4 @@
-#include "headers/Mesh2D.hpp"
+#include "../headers/Mesh2D.hpp"
 
 Mesh2D::Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_){
     Lx = Lx_;

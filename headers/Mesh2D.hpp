@@ -25,6 +25,8 @@ class Mesh2D{
         int get_Nx() const;
         int get_Ny() const;
         int get_Nnodes() const;
+        double get_dx() const;
+        double get_dy() const;
 
         void print_info() const;
 };

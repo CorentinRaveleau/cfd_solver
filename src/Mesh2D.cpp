@@ -59,6 +59,14 @@ int Mesh2D::get_Nnodes() const {
     return Nx*Ny;
 }
 
+double Mesh2D::get_dx() const {
+    return dx;
+}
+
+double Mesh2D::get_dy() const {
+    return dy;
+}
+
 void Mesh2D::print_info() const {
     std::cout << "##########################################"<< std::endl;
     std::cout << "#########  Mesh Informations    ##########"<< std::endl;

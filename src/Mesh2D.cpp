@@ -20,7 +20,7 @@ Mesh2D::Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_){
 }
 
 int Mesh2D::get_index(int i, int j) const {
-    return i*Nx + j;
+    return i*Ny + j;
 }
 
 int Mesh2D::get_Nx() const {

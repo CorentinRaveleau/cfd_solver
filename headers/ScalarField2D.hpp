@@ -1,6 +1,7 @@
 #pragma once
 #include "Mesh2D.hpp"
 #include <string>
+#include <vector>
 
 class ScalarDoubleField2D{
 

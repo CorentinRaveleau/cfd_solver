@@ -2,10 +2,12 @@
 #include "ScalarField2D.hpp"
 #include "Mesh2D.hpp"
 
+// Constructor
 VectorDoubleField2D::VectorDoubleField2D(std::string name_, const Mesh2D & mesh_, double u0, double v0) : name(name_), u(name+"_u",mesh_, u0), v(name+"_v",mesh_, v0), mesh(mesh_){
 
 }
 
+// Getter functions
 double VectorDoubleField2D::get_u(int i, int j) const{
     return u.get_value(i,j);
 }

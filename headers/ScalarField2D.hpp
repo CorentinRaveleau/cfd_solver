@@ -4,15 +4,19 @@
 #include <vector>
 
 class ScalarDoubleField2D{
+    // 2D field of a double
 
-    std::string name;
-    std::vector<double> data;
+    std::string name;               // Field name
+    std::vector<double> data;       // 1D vector storing the 2D data
 
-    Mesh2D const & mesh;
+    Mesh2D const & mesh;            // Mesh over which the field is defined
 
     public:
+        // Constructor
         ScalarDoubleField2D(std::string name_, Mesh2D const & mesh_);
         ScalarDoubleField2D(std::string name_, Mesh2D const & mesh_, double initial_value_);
+
+        // Getter functions
         double get_value(int i, int j) const;
         void set_value(int i, int j, double value);
 };

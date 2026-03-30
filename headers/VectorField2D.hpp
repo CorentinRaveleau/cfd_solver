@@ -5,15 +5,19 @@
 #include <vector>
 
 class VectorDoubleField2D{
+    // 2D field of a double vector
 
-    std::string name;
-    ScalarDoubleField2D u;
-    ScalarDoubleField2D v;
+    std::string name;               // Field Name
+    ScalarDoubleField2D u;          // First 2D scalar field component
+    ScalarDoubleField2D v;          // Second 2D scalar field component
 
-    Mesh2D const & mesh;
+    Mesh2D const & mesh;            // Mesh over which the field is defined
 
     public:
+        // Constructor
         VectorDoubleField2D(std::string name_, Mesh2D const & mesh_, double u0=0.0, double v0=0.0);
+
+        // Getter functions
         double get_u(int i, int j) const;
         double get_v(int i, int j) const;
         void set_u(int i, int j, double value);

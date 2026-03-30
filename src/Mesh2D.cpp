@@ -33,6 +33,12 @@ Mesh2D::Mesh2D(double Lx_, double Ly_, int Nx_, int Ny_){
 }
 
 int Mesh2D::get_index(int i, int j) const {
+    if (i<0 || i > Nx){
+        throw std::out_of_range("i index out of range");
+    }
+    if (j<0 || j > Ny){
+        throw std::out_of_range("j index out of range");
+    }
     return i*Ny + j;
 }
 

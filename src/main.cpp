@@ -1,5 +1,6 @@
 #include "Mesh2D.hpp"
 #include "ScalarField2D.hpp"
+#include "VectorField2D.hpp"
 #include <string>
 #include <iostream>
 #include <stdexcept>
@@ -14,9 +15,11 @@ int run(){
 
     mesh.print_info();
 
-    ScalarDoubleField2D u("velocity", mesh, 1.0);
-    u.set_value(2,3, 5.0);
-    std::cout << u.get_value(2,3);
+    VectorDoubleField2D velocity("velocity", mesh,1.0,0.0);
+
+    velocity.set_u(2,3, 5.0);
+    velocity.set_v(4,1, 2.0);
+    std::cout << "u = " << velocity.get_u(2,3) << ", v = "<< velocity.get_v(4,1) << std::endl;
     return 0;
 }
 

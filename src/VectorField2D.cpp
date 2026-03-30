@@ -68,12 +68,19 @@ ScalarDoubleField2D VectorDoubleField2D::compute_laplacian_u() const{
 }
 
 ScalarDoubleField2D VectorDoubleField2D::compute_laplacian_v() const{
-    ScalarDoubleField2D laplacian_v("Laplacian_"+v.get_name(), mesh, 0.0);
+    return v.compute_laplacian();
+}
+
+ScalarDoubleField2D VectorDoubleField2D::compute_divergence() const{
+    ScalarDoubleField2D divergence("divergence",mesh,0.0);
     for (int i=1; i<mesh.get_Ny()-1; i++){
         for (int j=1; j<mesh.get_Nx()-1; j++){
-            laplacian_v.set_value(i,j,(v.get_value(i+1,j)-2*v.get_value(i,j)+v.get_value(i-1,j))/std::pow(mesh.get_dy(),2)
-                                    + (v.get_value(i,j+1)-2*v.get_value(i,j)+v.get_value(i,j-1))/std::pow(mesh.get_dx(),2));
+            divergence.set_value(i,j, (u.get_value(i,j+1)-u.get_value(i,j-1))/(2*mesh.get_dx()) + (v.get_value(i+1,j)-v.get_value(i-1,j))/(2*mesh.get_dy()));
         }
     }
-    return laplacian_v;
+    return divergence;
 }
+
+double VectorDoubleField2D::compute_divergence(int i, int j) const{
+    return (u.get_value(i,j+1)-u.get_value(i,j-1))/(2*mesh.get_dx()) + (v.get_value(i+1,j)-v.get_value(i-1,j))/(2*mesh.get_dy());
+    }

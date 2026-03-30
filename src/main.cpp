@@ -12,6 +12,7 @@ void advance_diffusion(VectorDoubleField2D const & velocity, VectorDoubleField2D
     for (int i=1; i<mesh.get_Ny()-1; i++){
         for (int j=1; j<mesh.get_Nx()-1; j++){
             velocity_new.set_u(i,j, velocity.get_u(i,j)+ nu*dt*laplacian_u.get_value(i,j));
+            velocity_new.set_v(i,j, velocity.get_v(i,j)+ nu*dt*laplacian_v.get_value(i,j));
         }
     }
 }

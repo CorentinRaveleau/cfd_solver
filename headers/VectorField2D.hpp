@@ -23,4 +23,5 @@ class VectorDoubleField2D{
         void set_u(int i, int j, double value);
         void set_v(int i, int j, double value);
         Mesh2D const & get_mesh() const;
+        void apply_lid_driven_bc(double U_lid);
 };

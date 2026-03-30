@@ -26,3 +26,26 @@ void VectorDoubleField2D::set_v(int i, int j, double value){
 Mesh2D const & VectorDoubleField2D::get_mesh() const{
     return mesh;
 }
+
+void VectorDoubleField2D::apply_lid_driven_bc(double U_lid){
+    // No-slip Bottom Wall
+    for (int j=0;j<mesh.get_Nx(); j++){
+        set_u(0,j,0.0);
+        set_v(0,j,0.0);
+    }
+    // No-slip Left Wall
+    for (int i=0;i<mesh.get_Ny(); i++){
+        set_u(i,0,0.0);
+        set_v(i,0,0.0);
+    }
+    // No-slip Right Wall
+    for (int i=0;i<mesh.get_Ny(); i++){
+        set_u(i,mesh.get_Nx()-1,0.0);
+        set_v(i,mesh.get_Nx()-1,0.0);
+    }
+    // Imposed U Top Wall
+    for (int j=0;j<mesh.get_Nx(); j++){
+        set_u(mesh.get_Ny()-1,j,U_lid);
+        set_v(mesh.get_Ny()-1,j,0.0);
+    }
+}

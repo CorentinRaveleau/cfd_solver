@@ -15,14 +15,20 @@ int run(){
     Mesh2D mesh(Lx, Ly, Nx, Ny);
     mesh.print_info();
 
+    // Boundary Conditions
+    double U_top = 1.0;
 
     // Definition of a velocity field (2D vector field)
-    VectorDoubleField2D velocity("velocity", mesh,1.0,0.0);
+    VectorDoubleField2D velocity("velocity", mesh,0.0,0.0);
 
-    // Modifiy some values and printing for testing
-    velocity.set_u(2,3, 5.0);
-    velocity.set_v(4,1, 2.0);
-    std::cout << "u = " << velocity.get_u(2,3) << ", v = "<< velocity.get_v(4,1) << std::endl;
+    // Apply the lid driven boundary condition
+    velocity.apply_lid_driven_bc(U_top);
+
+    // Printing for testing
+    std::cout << "Bottom wall: u = " << velocity.get_u(0,3) << ", v = "<< velocity.get_v(0,3) << std::endl;
+    std::cout << "Left wall: u = " << velocity.get_u(5,0) << ", v = "<< velocity.get_v(5,0) << std::endl;
+    std::cout << "Right wall: u = " << velocity.get_u(5,10) << ", v = "<< velocity.get_v(5,10) << std::endl;
+    std::cout << "Top wall: u = " << velocity.get_u(10,5) << ", v = "<< velocity.get_v(10,5) << std::endl;
     return 0;
 }
 
@@ -32,6 +38,6 @@ int main(){
     try {
         return run();
     } catch(const std::exception& e) {
-        std::cerr << "Mesh creation error: " << e.what() << std::endl;
+        std::cerr << "Encountered error: " << e.what() << std::endl;
     }
 }

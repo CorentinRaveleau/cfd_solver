@@ -5,6 +5,17 @@
 #include <iostream>
 #include <stdexcept>
 
+void advance_diffusion(VectorDoubleField2D const & velocity, VectorDoubleField2D & velocity_new, Mesh2D & mesh, double nu, double dt){
+    ScalarDoubleField2D laplacian_u = velocity.compute_laplacian_u();
+    ScalarDoubleField2D laplacian_v = velocity.compute_laplacian_v();
+
+    for (int i=1; i<mesh.get_Ny()-1; i++){
+        for (int j=1; j<mesh.get_Nx()-1; j++){
+            velocity_new.set_u(i,j, velocity.get_u(i,j)+ nu*dt*laplacian_u.get_value(i,j));
+        }
+    }
+}
+
 int run(){
     // Mesh and geometry definition
     double const Lx = 1.0;
@@ -15,13 +26,27 @@ int run(){
     Mesh2D mesh(Lx, Ly, Nx, Ny);
     mesh.print_info();
 
+    // Fluid properties
+    double const nu = 1E-3;
+
+    // Solver properties;
+    double dt = 1E-3;
+
     // Boundary Conditions
-    double U_top = 1.0;
+    double const U_top = 1.0;
 
     // Definition of a velocity field (2D vector field)
-    VectorDoubleField2D velocity("velocity", mesh,0.0,0.0);
+    VectorDoubleField2D velocity("velocity", mesh, 0.0, 0.0);
+    VectorDoubleField2D velocity_new("velocity_new", mesh, 0.0, 0.0);
 
     // Apply the lid driven boundary condition
+    velocity.apply_lid_driven_bc(U_top);
+
+    // Advance diffusion over a time step
+    advance_diffusion(velocity, velocity_new, mesh, nu, dt);
+
+    velocity = velocity_new;
+
     velocity.apply_lid_driven_bc(U_top);
 
     // Printing for testing

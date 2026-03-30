@@ -17,6 +17,9 @@ class VectorDoubleField2D{
         // Constructor
         VectorDoubleField2D(std::string name_, Mesh2D const & mesh_, double u0=0.0, double v0=0.0);
 
+        // Operator
+        VectorDoubleField2D operator=(const VectorDoubleField2D& other);
+
         // Getter functions
         double get_u(int i, int j) const;
         double get_v(int i, int j) const;
@@ -24,4 +27,6 @@ class VectorDoubleField2D{
         void set_v(int i, int j, double value);
         Mesh2D const & get_mesh() const;
         void apply_lid_driven_bc(double U_lid);
+        ScalarDoubleField2D compute_laplacian_u() const;
+        ScalarDoubleField2D compute_laplacian_v() const;
 };

@@ -19,4 +19,7 @@ class ScalarDoubleField2D{
         double get_value(int i, int j) const;
         void set_value(int i, int j, double value);
         std::string get_name() const;
+
+        ScalarDoubleField2D compute_laplacian() const;
+        VectorDoubleField2D compute_gradient() const;
 };

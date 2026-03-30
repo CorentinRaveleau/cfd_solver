@@ -1,5 +1,5 @@
-#include "../headers/Mesh2D.hpp"
-#include "../headers/ScalarField2D.hpp"
+#include "Mesh2D.hpp"
+#include "ScalarField2D.hpp"
 #include <string>
 #include <iostream>
 #include <stdexcept>

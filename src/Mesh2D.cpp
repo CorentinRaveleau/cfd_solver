@@ -1,4 +1,4 @@
-#include "../headers/Mesh2D.hpp"
+#include "Mesh2D.hpp"
 #include <iostream>
 #include <stdexcept>
 

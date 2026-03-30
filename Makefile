@@ -2,7 +2,7 @@
 COMPILER = g++
 
 # Compiler flags
-COMPILER_FLAGS = -Wall -Wextra -std=c++17 -Iinclude
+COMPILER_FLAGS = -Wall -Wextra -std=c++17 -Iheaders
 
 # Executable name
 TARGET = main

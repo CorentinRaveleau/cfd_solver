@@ -1,5 +1,5 @@
-#include "../headers/ScalarField2D.hpp"
-#include "../headers/Mesh2D.hpp"
+#include "ScalarField2D.hpp"
+#include "Mesh2D.hpp"
 
 ScalarDoubleField2D::ScalarDoubleField2D(std::string name_, const Mesh2D & mesh_) : name(name_), data(mesh_.get_Nnodes(), 0.0), mesh(mesh_){
     //data.resize(mesh.get_Nnodes());

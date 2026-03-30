@@ -13,8 +13,7 @@ class ScalarDoubleField2D{
 
     public:
         // Constructor
-        ScalarDoubleField2D(std::string name_, Mesh2D const & mesh_);
-        ScalarDoubleField2D(std::string name_, Mesh2D const & mesh_, double initial_value_);
+        ScalarDoubleField2D(std::string name_, Mesh2D const & mesh_, double initial_value_ = 10.0);
 
         // Getter functions
         double get_value(int i, int j) const;

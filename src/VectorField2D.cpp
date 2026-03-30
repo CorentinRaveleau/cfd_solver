@@ -8,7 +8,7 @@ VectorDoubleField2D::VectorDoubleField2D(std::string name_, const Mesh2D & mesh_
 }
 
 // Operator
-VectorDoubleField2D VectorDoubleField2D::operator=( VectorDoubleField2D const & other){
+VectorDoubleField2D& VectorDoubleField2D::operator=( VectorDoubleField2D const & other){
     // Copy u and v data
     for (int i = 0; i < mesh.get_Ny(); ++i) {
         for (int j = 0; j < mesh.get_Nx(); ++j) {

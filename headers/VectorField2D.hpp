@@ -18,7 +18,7 @@ class VectorDoubleField2D{
         VectorDoubleField2D(std::string name_, Mesh2D const & mesh_, double u0=0.0, double v0=0.0);
 
         // Operator
-        VectorDoubleField2D operator=(const VectorDoubleField2D& other);
+        VectorDoubleField2D& operator=(const VectorDoubleField2D& other);
 
         // Getter functions
         double get_u(int i, int j) const;

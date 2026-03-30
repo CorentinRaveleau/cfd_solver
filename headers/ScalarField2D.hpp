@@ -14,4 +14,5 @@ class ScalarDoubleField2D{
         ScalarDoubleField2D(std::string name_, Mesh2D const & mesh_);
         ScalarDoubleField2D(std::string name_, Mesh2D const & mesh_, double initial_value_);
         double get_value(int i, int j) const;
+        void set_value(int i, int j, double value);
 };

@@ -18,4 +18,5 @@ class ScalarDoubleField2D{
         // Getter functions
         double get_value(int i, int j) const;
         void set_value(int i, int j, double value);
+        std::string get_name() const;
 };

@@ -16,6 +16,7 @@ class VectorDoubleField2D{
     public:
         // Constructor
         VectorDoubleField2D(std::string name_, Mesh2D const & mesh_, double u0=0.0, double v0=0.0);
+        VectorDoubleField2D(const VectorDoubleField2D&) = default;
 
         // Operator
         VectorDoubleField2D& operator=(const VectorDoubleField2D& other);
@@ -29,4 +30,6 @@ class VectorDoubleField2D{
         void apply_lid_driven_bc(double U_lid);
         ScalarDoubleField2D compute_laplacian_u() const;
         ScalarDoubleField2D compute_laplacian_v() const;
+        ScalarDoubleField2D compute_divergence() const;
+        double compute_divergence(int i, int j) const;
 };

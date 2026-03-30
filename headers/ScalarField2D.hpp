@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+class VectorDoubleField2D;
+
 class ScalarDoubleField2D{
     // 2D field of a double
 

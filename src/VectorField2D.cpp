@@ -64,14 +64,7 @@ void VectorDoubleField2D::apply_lid_driven_bc(double U_lid){
 }
         
 ScalarDoubleField2D VectorDoubleField2D::compute_laplacian_u() const{
-    ScalarDoubleField2D laplacian_u("Laplacian_"+u.get_name(), mesh, 0.0);
-    for (int i=1; i<mesh.get_Ny()-1; i++){
-        for (int j=1; j<mesh.get_Nx()-1; j++){
-            laplacian_u.set_value(i,j,(u.get_value(i+1,j)-2*u.get_value(i,j)+u.get_value(i-1,j))/std::pow(mesh.get_dy(),2)
-                                    + (u.get_value(i,j+1)-2*u.get_value(i,j)+u.get_value(i,j-1))/std::pow(mesh.get_dx(),2));
-        }
-    }
-    return laplacian_u;
+    return u.compute_laplacian();
 }
 
 ScalarDoubleField2D VectorDoubleField2D::compute_laplacian_v() const{

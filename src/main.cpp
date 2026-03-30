@@ -58,9 +58,16 @@ void solve_poisson(ScalarDoubleField2D & pressure, VectorDoubleField2D const & v
     }
 }
 
+void project_velocity(VectorDoubleField2D& velocity, VectorDoubleField2D& velocity_new, ScalarDoubleField2D const & pressure, Mesh2D const & mesh, double dt, double rho){
+        VectorDoubleField2D pressure_grad = pressure.compute_gradient();
 
-
-
+        for (int i = 1; i < mesh.get_Ny() - 1; ++i) {
+            for (int j = 1; j < mesh.get_Nx() - 1; ++j) {
+                velocity.set_u(i,j, velocity_new.get_u(i,j)-dt*pressure_grad.get_u(i,j)/rho);
+                velocity.set_v(i,j, velocity_new.get_v(i,j)-dt*pressure_grad.get_v(i,j)/rho);
+        }
+    }
+}
 
 int run(){
     // Mesh and geometry definition
@@ -74,6 +81,7 @@ int run(){
 
     // Fluid properties
     double const nu = 1E-3;
+    double const rho = 1;
 
     // Solver properties
     double dt = 1E-3;
@@ -100,7 +108,26 @@ int run(){
             std::cout << "Step " << step << "/" << time_steps << std::endl;
         }
 
-    velocity.apply_lid_driven_bc(U_top);
+        // Advance diffusion over a time step
+        advance_diffusion(velocity, velocity_new, mesh, nu, dt);
+
+        if (step%print_freq == 0){
+            std::cout << "Divergence at point (9,5) before projection : " << velocity_new.compute_divergence(9,5) << std::endl;
+        }
+
+        // Solve the Poisson equation to find the Pressure field
+        solve_poisson(pressure, velocity_new, mesh,dt, poisson_iterations, step%print_freq ==0);
+
+        // Project the predicted velocity field onto divergence free velocity fields space using the calculated pressure gradient
+        project_velocity(velocity, velocity_new, pressure, mesh, dt, rho);
+
+        if (step%print_freq == 0){
+            std::cout << "Divergence at point (9,5) before projection : " << velocity.compute_divergence(9,5) << std::endl;
+        }
+
+        velocity.apply_lid_driven_bc(U_top);
+    }
+    
 
     // Printing for testing
     std::cout << "Bottom wall: u = " << velocity.get_u(0,3) << ", v = "<< velocity.get_v(0,3) << std::endl;

@@ -17,6 +17,51 @@ void advance_diffusion(VectorDoubleField2D const & velocity, VectorDoubleField2D
     }
 }
 
+void solve_poisson(ScalarDoubleField2D & pressure, VectorDoubleField2D const & velocity,
+                    Mesh2D const & mesh, double dt, int n_iterations, bool print) {
+
+    double dx2 = pow(mesh.get_dx(),2);
+    double dy2 = pow(mesh.get_dy(),2);
+    ScalarDoubleField2D rhs = velocity.compute_divergence();
+
+    for (int iter = 0; iter < n_iterations; ++iter) {
+        // Pressure boundary conditions
+
+        // Anchor Point
+        pressure.set_value(0,0, 0.0);
+
+        // 0 pressure gradient in the direction normal to each wall
+        for (int i = 0; i < mesh.get_Ny(); ++i) {
+            // Left Wall
+            pressure.set_value(i, 0, pressure.get_value(i,1));
+            // Right Wall
+            pressure.set_value(i, mesh.get_Nx()-1, pressure.get_value(i, mesh.get_Nx()-2));
+        }
+        for (int j = 0; j < mesh.get_Nx(); ++j) {
+            // Top wall
+            pressure.set_value(0, j, pressure.get_value(1,j));
+            // Bot wall
+            pressure.set_value(mesh.get_Ny()-1,j, pressure.get_value(mesh.get_Ny()-2,j));
+        }
+        
+        // Update the pressure field from the divergence of the predicted velocity and laplacian operator
+        for (int i = 1; i < mesh.get_Ny() - 1; ++i) {
+            for (int j = 1; j < mesh.get_Nx() - 1; ++j) {
+                pressure.set_value(i,j, (-(pressure.get_value(i,j+1)+pressure.get_value(i,j-1))/dx2
+                                        -(pressure.get_value(i+1,j)+pressure.get_value(i-1,j))/dy2
+                                        + dt*rhs.get_value(i,j))*dx2*dy2*2*(dx2+dy2));
+            }
+        }
+    }
+    if (print){
+        std::cout << "Poisson solve completed (" << n_iterations << " iterations)" << std::endl;
+    }
+}
+
+
+
+
+
 int run(){
     // Mesh and geometry definition
     double const Lx = 1.0;
@@ -30,8 +75,13 @@ int run(){
     // Fluid properties
     double const nu = 1E-3;
 
-    // Solver properties;
+    // Solver properties
     double dt = 1E-3;
+    int poisson_iterations = 100;
+    int time_steps = 200;
+
+    // Display properties
+    int print_freq = 10;
 
     // Boundary Conditions
     double const U_top = 1.0;
@@ -39,14 +89,16 @@ int run(){
     // Definition of a velocity field (2D vector field)
     VectorDoubleField2D velocity("velocity", mesh, 0.0, 0.0);
     VectorDoubleField2D velocity_new("velocity_new", mesh, 0.0, 0.0);
+    ScalarDoubleField2D pressure("pressure", mesh, 0.0);
 
     // Apply the lid driven boundary condition
     velocity.apply_lid_driven_bc(U_top);
 
-    // Advance diffusion over a time step
-    advance_diffusion(velocity, velocity_new, mesh, nu, dt);
+    for (int step=0; step<time_steps; step++){
 
-    velocity = velocity_new;
+        if (step%print_freq == 0){
+            std::cout << "Step " << step << "/" << time_steps << std::endl;
+        }
 
     velocity.apply_lid_driven_bc(U_top);
 
